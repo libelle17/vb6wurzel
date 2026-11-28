@@ -1005,6 +1005,9 @@ Public Function myFrag(ByRef rs As ADODB.Recordset, ByRef sql$, _
   Set Cn = DBCn
   bUsingGlobalCn = True
  End If
+ ' 28.11.26: auf die Ersatz-quelle umgeschaltet oder quelle eben erst unerreichbar: die geschlossene Verbindung ueber DBCnOpen
+ '   (Ersatz-quelle) oeffnen statt unten mit der alten quelle-Zeichenfolge (~15 s Warten je Versuch)
+ If Cn Is DBCn Then If Cn.State = 0 Then If ErsatzAktiv Or QuelleKuerzlichTot() Then Call DBCnOpen: Set Cn = DBCn
  ' 27.11.26: bei QuelleTot (s. DBCnOpen) und geschlossener quelle-Verbindung gleich aufhören statt je Abfrage mehrmals
  '   neu zu verbinden; DBCnOpen versucht es frühestens 2 Minuten nach dem letzten Fehlschlag erneut
  If QuelleTot Then
@@ -1249,6 +1252,8 @@ Public Function DBCnOpen(Optional CS$, Optional uid$, Optional pwd$, Optional op
  Dim altCS$, lauf&, tAnf&
  On Error GoTo fehler
  If CS = DBCnS Then If Not DBCn Is Nothing Then If DBCn.State = 1 Then QuelleTot = 0: Exit Function ' 23.10.22
+ If Not ErsatzAktiv Then If QuelleKuerzlichTot() Then If ErsatzVerbinden() Then Exit Function ' 28.11.26: ein anderer Aufruf fand quelle eben erst unerreichbar
+ If ErsatzAktiv Then If ErsatzVerbinden() Then Exit Function ' 28.11.26: einmal auf die Ersatz-quelle umgeschaltet, bleibt es dabei (sonst je Aufruf erneut ~15 s Warten auf quelle)
  If QuelleTot Then
   If QuelleFehlZp <> 0 And Now - QuelleFehlZp < 2 / 1440 Then
    If ErsatzVerbinden() Then Exit Function ' 28.11.26
@@ -1257,6 +1262,7 @@ Public Function DBCnOpen(Optional CS$, Optional uid$, Optional pwd$, Optional op
   End If
  End If ' QuelleTot Then
  tAnf = GetTickCount
+ VerbProt "DBCnOpen", "CS=" & CSServer(CS) & " DBCnS=" & CSServer(DBCnS) & " State=" & DBCn.State & " QuelleTot=" & QuelleTot & " ErsatzAktiv=" & ErsatzAktiv
  If LenB(CS) <> 0 Or LenB(DBCn.ConnectionString) = 0 Then
 neuverbind:
 '  If Not DBCn Is Nothing Then ' ist immer erfüllt
@@ -1269,6 +1275,7 @@ neuverbind:
   If obTrans = 1 Then Set DBCn = Nothing Else If DBCn.State <> 0 Then DBCn.Close
 '  Set DBCn = Nothing ' geändert 21.10.22
   syscmd 4, "DBCnOpen " & left$(DBCnS, InStr(DBCnS, "pwd"))
+  If ErsatzEingerichtet() Then DBCn.ConnectionTimeout = 5 ' 28.11.26: bei ausgeschaltetem Server nicht 15 s warten
   DBCn.Open DBCnS, uid, pwd, opt
   DBCn.CommandTimeout = 10
 #If KeinePatListe = 0 Then
@@ -1281,6 +1288,7 @@ neuverbind:
   syscmd 4, "DBCnOpen (2) " & left$(DBCnS, InStr(DBCnS, "pwd"))
   If DBCn.State <> 0 Then DBCn.RollbackTrans: DBCn.Close: Set DBCn = Nothing
   On Error GoTo fehler
+  If ErsatzEingerichtet() Then DBCn.ConnectionTimeout = 5 ' 28.11.26
   DBCn.Open DBCnS
   DBCn.CommandTimeout = 10
 End If ' DBCn.ConnectionString = "" Then
@@ -1294,6 +1302,9 @@ fehler:
  AnwPfad = App.path
 #End If
 Const laufgr% = 300
+' 28.11.26: ist der Server gar nicht erreichbar (Rechner aus, Dienst aus, Name unbekannt) und eine Ersatz-quelle eingetragen,
+' dann ohne die etwa 10 s Wiederholungen gleich zur Ersatz-quelle
+If lauf = 0 Then If ServerFehlt(Err.Description) Then If ErsatzEingerichtet() Then lauf = laufgr + 1
 If lauf < laufgr And GetTickCount - tAnf < 10000 Then ' 27.11.26: zusätzlich höchstens etwa 10 s
  lauf = lauf + 1
  DoEvents
@@ -1308,6 +1319,8 @@ ElseIf lauf < laufgr Then
 End If
 QuelleTot = True
 QuelleFehlZp = Now
+VerbProt "DBCnOpen Fehler", Err.Description
+If ErsatzEingerichtet() Then QuelleTotMerken ' 28.11.26
 If ErsatzVerbinden() Then Exit Function ' 28.11.26: statt quelle die Ersatz-quelle (falls in Zugang.ini eingetragen)
 If LenB(Command) <> 0 Then ' 27.11.26: Kommandozeilenaufruf (z.B. aplz, oeffneplz:, movon) nicht mit dem Meldungsfenster aufhalten
  syscmd 4, "keine Verbindung zu quelle: " & Err.Description
@@ -1362,6 +1375,7 @@ Public Function ErsatzVerbinden%()
    If DBCn.State <> 0 Then DBCn.Close
    If Err.Number <> 0 Then Set DBCn = Nothing: Err.Clear
    DBCn.ConnectionTimeout = 5
+   VerbProt "ErsatzVerbinden", srvs(i)
    DBCn.Open CS
    If Err.Number = 0 And DBCn.State = 1 Then
     DBCn.CommandTimeout = 10
@@ -1369,6 +1383,13 @@ Public Function ErsatzVerbinden%()
     ErsatzAktiv = True: ErsatzNr = i: ErsatzFehlZp = 0
     QuelleTot = 0: QuelleFehlZp = 0
     ErsatzVerbinden = True
+    ' 29.11.26: vermerken, dass auf der Ersatz-quelle gearbeitet wurde; ersatzquelle_abgleich.sh laedt deren Patiententabellen
+    '   (zutun usw.) dann nicht mehr neu, bis die Eintraege zurueckgeschrieben sind (nicht bei den Testschaltern)
+    If LenB(Environ$("DATEILESE_TEST_QUELLESERVER")) = 0 And LenB(Environ$("DATEILESE_TEST_WEBERSATZ")) = 0 Then
+     DBCn.Execute "CREATE TABLE IF NOT EXISTS ersatz_benutzt (zeit DATETIME NOT NULL, rechner VARCHAR(64) NOT NULL DEFAULT '', PRIMARY KEY (zeit, rechner))"
+     DBCn.Execute "INSERT IGNORE INTO ersatz_benutzt VALUES (NOW(), '" & Replace(Environ$("COMPUTERNAME"), "'", "") & "')"
+     Err.Clear
+    End If
     syscmd 4, "verbunden mit der Ersatz-quelle " & srvs(i)
     Exit Function
    End If
@@ -1377,6 +1398,48 @@ Public Function ErsatzVerbinden%()
  ErsatzFehlZp = Now
  syscmd 4, "auch die Ersatz-quelle (" & srv & ") ist nicht erreichbar: " & Err.Description
 End Function ' ErsatzVerbinden
+
+' 28.11.26: True, wenn in Zugang.ini ([ersatzquelle] server=...) eine Ersatz-quelle eingetragen ist
+' Aufruf in: InsKorrMod.DBCnOpen
+' 28.11.26: Merkdatei im TEMP-Verzeichnis: quelle war eben nicht erreichbar; spaetere Dateilese-Aufrufe (je Laufzettel ein eigener Prozess)
+' gehen dann 2 Minuten lang gleich zur Ersatz-quelle, statt jeweils ~25 s auf den ausgeschalteten Server zu warten (s. auch DBVerb.doVerbind)
+Public Function QuelleTotDatei$()
+ QuelleTotDatei = Environ$("TEMP") & "\Dateilese_quelle_nicht_erreichbar.txt"
+End Function ' QuelleTotDatei
+
+Private Sub QuelleTotMerken()
+ Dim fnr%
+ On Error Resume Next
+ fnr = FreeFile
+ Open QuelleTotDatei For Output As #fnr
+ Print #fnr, Format$(Now, "dd.mm.yyyy hh:mm:ss") & " quelle nicht erreichbar"
+ Close #fnr
+End Sub ' QuelleTotMerken
+
+Public Function QuelleKuerzlichTot%()
+ On Error Resume Next
+ If Not ErsatzEingerichtet() Then Exit Function
+ If LenB(Dir$(QuelleTotDatei)) = 0 Then Exit Function
+ QuelleKuerzlichTot = (Now - FileDateTime(QuelleTotDatei)) < 2 / 1440
+End Function ' QuelleKuerzlichTot
+
+Public Function ErsatzEingerichtet%()
+ Static gelesen%, erg%
+ If Not gelesen Then
+#If VBA6 Then
+  erg = LenB(EQWert(CurrentProject.path & "\Zugang.ini", "server")) <> 0
+#Else
+  erg = LenB(EQWert(App.path & "\Zugang.ini", "server")) <> 0
+#End If
+  gelesen = True
+ End If
+ ErsatzEingerichtet = erg
+End Function ' ErsatzEingerichtet
+
+' 28.11.26: Fehlertext beim Oeffnen bedeutet: Datenbankserver nicht erreichbar (nicht etwa zu viele Verbindungen o.ae.)
+Private Function ServerFehlt%(Fehler$)
+ ServerFehlt = InStr(1, Fehler, "connect to", vbTextCompare) <> 0 Or InStr(1, Fehler, "server host", vbTextCompare) <> 0 Or InStr(1, Fehler, "timeout", vbTextCompare) <> 0
+End Function ' ServerFehlt
 
 Private Function EQWert$(Datei$, Schluessel$)
  Dim puf$, l&
@@ -1510,3 +1573,22 @@ Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "Last
 End Select
 End Function ' wechsTrans
 
+' 28.11.26: Verbindungsereignisse ins Protokoll des Testschalters DATEILESE_SQLPROTOKOLL (Datenbank-Spalte VERB)
+Public Sub VerbProt(Wo$, Text$)
+ Dim n%
+ If LenB(Environ$("DATEILESE_SQLPROTOKOLL")) = 0 Then Exit Sub
+ On Error Resume Next
+ n = FreeFile
+ Open Environ$("DATEILESE_SQLPROTOKOLL") For Append As #n
+ Print #n, Format$(Now, "hh:nn:ss") & vbTab & "VERB" & vbTab & "0" & vbTab & "0" & vbTab & Wo & ": " & Text
+ Close #n
+End Sub ' VerbProt
+
+' Server aus einer Verbindungszeichenfolge (fuers Protokoll, ohne Passwort)
+Private Function CSServer$(CS$)
+ Dim a&, e&
+ a = CSTeilPos(CS, "server")
+ If a = 0 Then CSServer = "(leer)": Exit Function
+ e = InStr(a, CS, ";"): If e = 0 Then e = Len(CS) + 1
+ CSServer = Mid$(CS, a, e - a)
+End Function ' CSServer

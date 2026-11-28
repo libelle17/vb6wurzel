@@ -998,7 +998,13 @@ Public Function SetDBCn(CS As ADODB.Connection, CSStr$, Optional ohneFallzeig%)
 '  Set DBCn = Nothing ' geändert 21.10.22
   If DBCnS = "" Then DBCnS = altCS
   On Error Resume Next  ' 19.7.23
-  DBCn.Open DBCnS
+  ' 28.11.26: bei Ersatz-quelle (InsKorrMod.ErsatzVerbinden) bzw. eben erst unerreichbarer quelle ueber DBCnOpen, sonst wartet jeder
+  '   Programmstart ~15 s auf die ausgefallene quelle bzw. springt von der Ersatz-quelle zurueck
+  If ErsatzAktiv Or QuelleKuerzlichTot() Then
+   DBCnOpen DBCnS
+  Else
+   DBCn.Open DBCnS
+  End If
   On Error GoTo fehler
   If CS Is Nothing Then
    Exit Function

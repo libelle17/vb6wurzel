@@ -489,6 +489,7 @@ Option Explicit
 #End If
 Private Declare Function gethostbyname Lib "wsock32.dll" (ByVal HostName$) As Long
 Private Declare Sub RtlMoveMemory Lib "kernel32" (hpvDest As Any, ByVal hpvSource&, ByVal cbCopy&)
+Private Declare Function GetPrivateProfileStringDV Lib "kernel32" Alias "GetPrivateProfileStringA" (ByVal lpApplicationName$, ByVal lpKeyName$, ByVal lpDefault$, ByVal lpReturnedString$, ByVal nSize&, ByVal lpFileName$) As Long
 Public ausaCStr%
 Public obQuelle% ' ob aCStr mit quelle o.ä. aufgerufen wurde
 Dim FNr&
@@ -1286,7 +1287,13 @@ again:
     Err.Clear
     If Not wCn Is Nothing Then If wCn.State <> 0 Then wCn.Close ' 6.7.26: alte Verbindung erst sauber schliessen
     Set wCn = Nothing
-    wCn.Open Me.CnStr
+    If ErsatzEingetragen() Then wCn.ConnectionTimeout = 5 ' 28.11.26: mit Ersatz-quelle bei ausgeschaltetem Server nicht 15 s warten
+    VerbProtDV "doVerbind", "QuelleEbenTot=" & QuelleEbenTot()
+    If QuelleEbenTot() Then
+     Err.Raise 2003, "DBVerb", "Can't connect to MySQL server (vor weniger als 2 Minuten nicht erreichbar, s. InsKorrMod.QuelleTotDatei)"
+    Else
+     wCn.Open Me.CnStr
+    End If
     DBCnS = Me.CnStr
 '    DefaultDatabase = wCn.DefaultDatabase
     If Err.Number = 0 Then
@@ -1775,7 +1782,7 @@ zeig:
   If wCn.State = 0 Or Me.CnStr <> altCn Then ' .wCn.ConnectionString ' 28.12.08
    wCn.Close
    Me.CnStr = altCn
-   wCn.Open Me.CnStr
+   If Not QuelleEbenTot() Then wCn.Open Me.CnStr ' 28.11.26
    DBCnS = Me.CnStr
   End If
   On Error GoTo fehler
@@ -1791,7 +1798,9 @@ zeig:
   If Not wCn Is Nothing Then If wCn.State <> 0 Then wCn.Close
   On Error GoTo fehler
   Set wCn = Nothing
-  wCn.Open Me.CnStr
+  If ErsatzEingetragen() Then wCn.ConnectionTimeout = 5 ' 28.11.26
+  VerbProtDV "Auswahl", "QuelleEbenTot=" & QuelleEbenTot()
+  If Not QuelleEbenTot() Then wCn.Open Me.CnStr ' 28.11.26: sonst wartet jeder Programmstart ~15 s auf die ausgefallene quelle; DBCnOpen nimmt dann die Ersatz-quelle
   DBCnS = Me.CnStr
   If zuRaisen Then RaiseEvent wCnAendern(Me.CnStr)
  End If
@@ -1946,3 +1955,41 @@ Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "La
  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
 End Select
 End Function ' getAllDB
+
+' 28.11.26: True, wenn in Zugang.ini im Programmverzeichnis eine Ersatz-quelle eingetragen ist ([ersatzquelle] server=..., s. InsKorrMod.ErsatzVerbinden)
+' Aufruf in: DBVerb.doVerbind
+Private Function ErsatzEingetragen%()
+ Static gelesen%, erg%
+ Dim puf$, l&
+ If Not gelesen Then
+  puf = String$(256, 0)
+  l = GetPrivateProfileStringDV("ersatzquelle", "server", "", puf, Len(puf), App.Path & "\Zugang.ini")
+  erg = l > 0
+  gelesen = True
+ End If
+ ErsatzEingetragen = erg
+End Function ' ErsatzEingetragen
+
+' 28.11.26: wie InsKorrMod.QuelleKuerzlichTot: ein anderer Dateilese-Aufruf fand quelle vor weniger als 2 Minuten unerreichbar
+' (nur mit eingetragener Ersatz-quelle und nur fuer quelle, nicht fuer andere Datenbanken); Aufruf in: DBVerb.doVerbind
+Private Function QuelleEbenTot%()
+ Dim d$
+ On Error Resume Next
+ If Not ErsatzEingetragen() Then Exit Function
+ If InStr(1, Me.CnStr, "quelle", vbTextCompare) = 0 And LenB(Environ$("DATEILESE_TEST_QUELLESERVER")) = 0 Then Exit Function
+ d = Environ$("TEMP") & "\Dateilese_quelle_nicht_erreichbar.txt"
+ If LenB(Dir$(d)) = 0 Then Exit Function
+ QuelleEbenTot = (Now - FileDateTime(d)) < 2 / 1440
+ Err.Clear
+End Function ' QuelleEbenTot
+
+' 28.11.26: wie InsKorrMod.VerbProt (DBVerb wird auch in Projekten ohne InsKorrMod verwendet)
+Private Sub VerbProtDV(Wo$, Text$)
+ Dim n%
+ If LenB(Environ$("DATEILESE_SQLPROTOKOLL")) = 0 Then Exit Sub
+ On Error Resume Next
+ n = FreeFile
+ Open Environ$("DATEILESE_SQLPROTOKOLL") For Append As #n
+ Print #n, Format$(Now, "hh:nn:ss") & vbTab & "VERB" & vbTab & "0" & vbTab & "0" & vbTab & "DBVerb." & Wo & ": " & Text
+ Close #n
+End Sub ' VerbProtDV
