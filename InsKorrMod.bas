@@ -6,6 +6,10 @@ Private Declare Function GetTickCount Lib "kernel32" () As Long
 Public maxlz& ' maximale Laufzahl für DBCnOpen
 Public QuelleTot% ' 27.11.26: keine Verbindung zu quelle (DBCn) möglich, s. DBCnOpen; z.B. für den Notfall-Laufzettel aus MO
 Public QuelleFehlZp As Date ' 27.11.26: Zeitpunkt des letzten gescheiterten Verbindungsversuchs zu quelle
+Public ErsatzAktiv% ' 28.11.26: DBCn ist mit der Ersatz-quelle verbunden (s. ErsatzVerbinden), nicht mit quelle
+Public ErsatzNr% ' 28.11.26: Nummer (ab 0) des verbundenen Servers in [ersatzquelle] server=..., z.B. fuer den passenden Webserver
+Private ErsatzFehlZp As Date ' 28.11.26: Zeitpunkt des letzten gescheiterten Versuchs mit der Ersatz-quelle
+Private Declare Function GetPrivateProfileStringEQ Lib "kernel32" Alias "GetPrivateProfileStringA" (ByVal lpApplicationName$, ByVal lpKeyName$, ByVal lpDefault$, ByVal lpReturnedString$, ByVal nSize&, ByVal lpFileName$) As Long
 Public DBCn As New ADODB.Connection
 Public DBCnS$ ' Connection-String von DBCn, da auf Vista dieser unvollständig => immer mitführen
 Public ErrNumber&, ErrDescr$, ErrSource$, ErrLastDllError&
@@ -1247,6 +1251,7 @@ Public Function DBCnOpen(Optional CS$, Optional uid$, Optional pwd$, Optional op
  If CS = DBCnS Then If Not DBCn Is Nothing Then If DBCn.State = 1 Then QuelleTot = 0: Exit Function ' 23.10.22
  If QuelleTot Then
   If QuelleFehlZp <> 0 And Now - QuelleFehlZp < 2 / 1440 Then
+   If ErsatzVerbinden() Then Exit Function ' 28.11.26
    syscmd 4, "keine Verbindung zu quelle (letzter Versuch " & Format(QuelleFehlZp, "hh:mm:ss") & ")"
    Exit Function
   End If
@@ -1303,6 +1308,7 @@ ElseIf lauf < laufgr Then
 End If
 QuelleTot = True
 QuelleFehlZp = Now
+If ErsatzVerbinden() Then Exit Function ' 28.11.26: statt quelle die Ersatz-quelle (falls in Zugang.ini eingetragen)
 If LenB(Command) <> 0 Then ' 27.11.26: Kommandozeilenaufruf (z.B. aplz, oeffneplz:, movon) nicht mit dem Meldungsfenster aufhalten
  syscmd 4, "keine Verbindung zu quelle: " & Err.Description
  Exit Function
@@ -1313,6 +1319,99 @@ Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "Last
  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
 End Select
 End Function ' DBCnOpen(CS$, uid$, pwd$, Opt&)
+
+' 28.11.26: Ersatz-quelle (zweite MariaDB, z.B. auf dem Medical-Office-Server, eingerichtet mit ersatzquelle_einrichten.ps1),
+' wenn quelle nicht erreichbar ist. Angaben im Abschnitt [ersatzquelle] der nicht eingecheckten Datei Zugang.ini im
+' Programmverzeichnis (wird von NVerb mit dem Programm lokal kopiert):
+'   server=wser,wres (einer oder mehrere, in dieser Reihenfolge versucht), port=3306, uid=..., pwd=... (Vorgabe: die von quelle),
+'   treiber=... und datenbank=... nur, falls DBCnS noch leer ist (Vorgabe: MySQL ODBC 8.0 Unicode Driver, quelle)
+' Verbindet DBCn mit der Ersatz-quelle und setzt DBCnS, ErsatzAktiv; QuelleTot wird zurueckgesetzt. Nach einem Fehlschlag
+' 2 Minuten lang kein neuer Versuch. Rueckgabe True, wenn verbunden.
+' Aufruf in: InsKorrMod.DBCnOpen
+Public Function ErsatzVerbinden%()
+ Dim Datei$, srv$, prt$, u$, p$, CS$, tr$, db$, srvs$(), i%, CS0$
+ On Error Resume Next
+ If ErsatzAktiv Then If DBCn.State = 1 Then ErsatzVerbinden = True: Exit Function
+ If ErsatzFehlZp <> 0 And Now - ErsatzFehlZp < 2 / 1440 Then Exit Function
+#If VBA6 Then
+ Datei = CurrentProject.path & "\Zugang.ini"
+#Else
+ Datei = App.path & "\Zugang.ini"
+#End If
+ srv = EQWert(Datei, "server")
+ If LenB(srv) = 0 Then Exit Function
+ prt = EQWert(Datei, "port")
+ u = EQWert(Datei, "uid")
+ p = EQWert(Datei, "pwd")
+ CS = DBCnS
+ If InStr(1, CS, "DRIVER=", vbTextCompare) = 0 Then
+  tr = EQWert(Datei, "treiber"): If LenB(tr) = 0 Then tr = "MySQL ODBC 8.0 Unicode Driver"
+  db = EQWert(Datei, "datenbank"): If LenB(db) = 0 Then db = "quelle"
+  CS = "DRIVER={" & tr & "};server=;option=3;database=" & db & ";uid=;pwd=;"
+ End If
+ CS0 = CSTeilWeg(CS, "port")
+ If LenB(u) <> 0 Then CS0 = CSTeilSetz(CS0, "uid", u)
+ If LenB(p) <> 0 Then CS0 = CSTeilSetz(CS0, "pwd", p)
+ srvs = Split(srv, ",")
+ For i = 0 To UBound(srvs)
+  srvs(i) = Trim$(srvs(i))
+  If LenB(srvs(i)) <> 0 Then
+   CS = CSTeilSetz(CS0, "server", srvs(i) & IIf(LenB(prt) <> 0, ";port=" & prt, vbNullString))
+   syscmd 4, "keine Verbindung zu quelle, versuche Ersatz-quelle " & srvs(i)
+   Err.Clear
+   If DBCn.State <> 0 Then DBCn.Close
+   If Err.Number <> 0 Then Set DBCn = Nothing: Err.Clear
+   DBCn.ConnectionTimeout = 5
+   DBCn.Open CS
+   If Err.Number = 0 And DBCn.State = 1 Then
+    DBCn.CommandTimeout = 10
+    DBCnS = CS
+    ErsatzAktiv = True: ErsatzNr = i: ErsatzFehlZp = 0
+    QuelleTot = 0: QuelleFehlZp = 0
+    ErsatzVerbinden = True
+    syscmd 4, "verbunden mit der Ersatz-quelle " & srvs(i)
+    Exit Function
+   End If
+  End If
+ Next i
+ ErsatzFehlZp = Now
+ syscmd 4, "auch die Ersatz-quelle (" & srv & ") ist nicht erreichbar: " & Err.Description
+End Function ' ErsatzVerbinden
+
+Private Function EQWert$(Datei$, Schluessel$)
+ Dim puf$, l&
+ puf = String$(512, 0)
+ l = GetPrivateProfileStringEQ("ersatzquelle", Schluessel, "", puf, Len(puf), Datei)
+ EQWert = Trim$(Left$(puf, l))
+End Function ' EQWert
+
+' ersetzt in einer Verbindungszeichenfolge den Wert von schl= (bzw. haengt schl=wert; an)
+Private Function CSTeilSetz$(ByVal CS$, schl$, wert$)
+ Dim a&, e&
+ a = CSTeilPos(CS, schl)
+ If a = 0 Then
+  If Right$(CS, 1) <> ";" Then CS = CS & ";"
+  CSTeilSetz = CS & schl & "=" & wert & ";"
+ Else
+  e = InStr(a, CS, ";"): If e = 0 Then e = Len(CS) + 1
+  CSTeilSetz = Left$(CS, a + Len(schl)) & wert & Mid$(CS, e)
+ End If
+End Function ' CSTeilSetz
+
+Private Function CSTeilWeg$(ByVal CS$, schl$)
+ Dim a&, e&
+ a = CSTeilPos(CS, schl)
+ If a = 0 Then CSTeilWeg = CS: Exit Function
+ e = InStr(a, CS, ";"): If e = 0 Then e = Len(CS) Else e = e
+ CSTeilWeg = Left$(CS, a - 1) & Mid$(CS, e + 1)
+End Function ' CSTeilWeg
+
+' Position von schl= am Anfang oder nach einem Semikolon (ohne Gross-/Kleinschreibung)
+Private Function CSTeilPos&(CS$, schl$)
+ Dim a&
+ a = InStr(1, ";" & CS, ";" & schl & "=", vbTextCompare)
+ CSTeilPos = a ' wegen des vorangestellten ";" entspricht a der Position von schl in CS
+End Function ' CSTeilPos
 
 ' beginnt eine Transaktion auf Cn (Vorgabe DBCn), sofern nicht obkeinetr; merkt sie in obTrans
 ' Aufruf in: HAEinlesen.proTeilnehmer, Importiere.alleSpeichern, Importiere.GesLies, ImportiereLabor.SpMod, InsKorrMod.InsKorr, MachDatenbank.dbKopier,
