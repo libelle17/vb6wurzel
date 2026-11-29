@@ -1126,11 +1126,25 @@ Private Sub RegLaden(Ü$, Optional nuranfangs%)
 '  END IF
   neus = cR.ReadKey("Datenbank", RegPos, HKEY_CURRENT_USER)
   If LenB(neus) <> 0 Then Me.DaBa = neus Else Me.DaBa = vNS
-  neus = LiesZentraleDatei("uid")
-  If LenB(neus) <> 0 Then Me.uid = neus
+  ' 29.11.26: uid/pwd aus dbverb.cfg werden je Benutzer in der Registry gemerkt (ZentralUid/ZentralPwd unter ...\DBVerb);
+  '   ist dbverb.cfg nicht lesbar (linux1 aus), gilt diese Kopie, damit die Ersatz-quelle erreichbar bleibt. Das Kennwort
+  '   wird so weiterhin nur in dbverb.cfg geaendert (und in MariaDB); jeder Rechner uebernimmt es beim naechsten Start.
+  Dim zu$, zp$, KopiePos$
+  KopiePos = RegWurzel & App.EXEName & "\DBVerb"
+  If LenB(Environ$("DATEILESE_TEST_QUELLESERVER")) = 0 Then ' Testschalter: linux1 samt dbverb.cfg "aus"
+   zu = LiesZentraleDatei("uid"): zp = LiesZentraleDatei("pwd")
+  End If
+  If LenB(zu) <> 0 And LenB(zp) <> 0 Then
+   If cR.ReadKey("ZentralUid", KopiePos, HKEY_CURRENT_USER) & vNS <> zu Then cR.WriteKey zu, "ZentralUid", KopiePos, HKEY_CURRENT_USER, REG_SZ
+   If cR.ReadKey("ZentralPwd", KopiePos, HKEY_CURRENT_USER) & vNS <> zp Then cR.WriteKey zp, "ZentralPwd", KopiePos, HKEY_CURRENT_USER, REG_SZ
+  Else
+   zu = cR.ReadKey("ZentralUid", KopiePos, HKEY_CURRENT_USER) & vNS
+   zp = cR.ReadKey("ZentralPwd", KopiePos, HKEY_CURRENT_USER) & vNS
+   VerbProtDV "RegLaden", "dbverb.cfg nicht lesbar, gemerkte Zugangsdaten" & IIf(LenB(zp) <> 0, vNS, " fehlen")
+  End If
+  If LenB(zu) <> 0 Then Me.uid = zu
   If LenB(Me.uid) = 0 Then Me.uid = "mysql"
-  neus = LiesZentraleDatei("pwd")
-  If LenB(neus) <> 0 Then Me.pwd = neus Else If LenB(Me.DaBa) = 0 Then Me.pwd = vNS
+  If LenB(zp) <> 0 Then Me.pwd = zp Else If LenB(Me.DaBa) = 0 Then Me.pwd = vNS
   neus = cR.ReadKey("server", RegPos, HKEY_CURRENT_USER)
   If LenB(neus) <> 0 Then Me.Cpt = neus
   neus = cR.ReadKey("options", RegPos, HKEY_CURRENT_USER)

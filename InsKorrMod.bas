@@ -1336,7 +1336,8 @@ End Function ' DBCnOpen(CS$, uid$, pwd$, Opt&)
 ' 28.11.26: Ersatz-quelle (zweite MariaDB, z.B. auf dem Medical-Office-Server, eingerichtet mit ersatzquelle_einrichten.ps1),
 ' wenn quelle nicht erreichbar ist. Angaben im Abschnitt [ersatzquelle] der nicht eingecheckten Datei Zugang.ini im
 ' Programmverzeichnis (wird von NVerb mit dem Programm lokal kopiert):
-'   server=wser,wres (einer oder mehrere, in dieser Reihenfolge versucht), port=3306, uid=..., pwd=... (Vorgabe: die von quelle),
+'   server=wser,wres (einer oder mehrere, in dieser Reihenfolge versucht), port=3306, uid=..., pwd=... (Vorgabe und empfohlen: die von
+'   quelle aus DBCnS, also aus dbverb.cfg bzw. bei ausgefallenem linux1 aus der Registry-Kopie, s. DBVerb.RegLaden),
 '   treiber=... und datenbank=... nur, falls DBCnS noch leer ist (Vorgabe: MySQL ODBC 8.0 Unicode Driver, quelle)
 ' Verbindet DBCn mit der Ersatz-quelle und setzt DBCnS, ErsatzAktiv; QuelleTot wird zurueckgesetzt. Nach einem Fehlschlag
 ' 2 Minuten lang kein neuer Versuch. Rueckgabe True, wenn verbunden.
