@@ -1114,6 +1114,12 @@ Private Sub RegLaden(‹$, Optional nuranfangs%)
   If LenB(‹2) <> 0 Then RegPos = RegPos & "\" & ‹
   neus = cR.ReadKey("ODBC", RegPos, HKEY_CURRENT_USER)
   If LenB(neus) <> 0 Then Me.ODBC = neus
+  ' 29.11.26: statt des ANSI- den Unicode-Treiber gleicher Version, falls installiert: ueber den ANSI-Treiber kommen Spaltennamen
+  '   mit Umlauten (ur‰, ÷str, ‹berTabelle) verstuemmelt an (Fehler 3265 in Medarten, unnoetige ALTER TABLE ... ADD COLUMN)
+  If Me.ODBC Like "MySQL ODBC * ANSI Driver" Then
+   neus = Replace$(Me.ODBC, "ANSI Driver", "Unicode Driver")
+   If LenB(cR.ReadKey("Driver", "SOFTWARE\ODBC\ODBCINST.INI\" & neus, &H80000002)) <> 0 Then Me.ODBC = neus
+  End If
   neus = cR.ReadKey("Paﬂwort", RegPos, HKEY_CURRENT_USER)
 '  IF neuS <> vns THEN ' Kommentar 15.8.09 wg. Faxdopp, f¸r Access Paﬂwort leer
    Me.Paﬂwort = neus
@@ -1341,6 +1347,7 @@ again:
     End If
    On Error Resume Next
    If zuRaisen Then RaiseEvent wCnAendern(Me.CnStr)
+   VerbProtDV "doVerbind", "Ergebnis " & doVerbind & IIf(LenB(ErrDes) <> 0, ": " & ErrDes, "") ' 29.11.26
 End Function ' doVerbind
 
 ' f¸llt die Datenbankliste des Servers (bei obFilter nur Datenbanken, die alle Tabellen aus BedTbl enthalten)
@@ -1709,7 +1716,7 @@ End Sub ' gemeinsam
 ' Verbindungszeichenfolge zur¸ck
 ' Aufruf in: Lese.mdiForm_Load
 Function cnVorb$(DBName$, TBName$, Optional ‹$, Optional obregneu%, Optional RegNichtLaden%)
-  Dim ErrNumber&, altChangeStill%
+  Dim ErrNumber&, altChangeStill%, VerbFehler$
   Dim cR As New Registry
   Static innen%
   On Error GoTo fehler
@@ -1723,11 +1730,14 @@ Function cnVorb$(DBName$, TBName$, Optional ‹$, Optional obregneu%, Optional Reg
     changeStill = altChangeStill
    End If
    Do
-    ErrNumber = doVerbind(TBName)
+    ErrNumber = doVerbind(TBName, VerbFehler)
     If (TBName = "--multi" And ErrNumber = 1) Or ErrNumber = 0 Then Exit Do
     ' 27.11.26: bei Kommandozeilenaufrufen (z.B. Dateilese aplz/oeffneplz:) Server nicht erreichbar => ohne Verbindung weiter
     '   statt den Verbindungsdialog modal stehen zu lassen (Dateilese erstellt dann z.B. den Notfall-Laufzettel aus MO)
     If ErrNumber = 2 And LenB(Command) <> 0 Then Exit Do
+    ' 29.11.26: Server nicht erreichbar und Ersatz-quelle eingetragen => ohne Dialog weiter; Lese verbindet danach ueber
+    '   DBCnOpen mit der Ersatz-quelle (sonst erschiene der Dialog nach jedem Ok erneut, solange der Server aus ist)
+    If ErrNumber = 2 And ErsatzEingetragen() And ServerNichtDa(VerbFehler) Then VerbProtDV "cnVorb", "Server nicht erreichbar, weiter zur Ersatz-quelle": Exit Do
     On Error GoTo fehler
     innen = True
     On Error Resume Next ' Modulares Formular kann in diesem Zusammenhang nicht gezeigt werden
@@ -1972,6 +1982,11 @@ End Function ' ErsatzEingetragen
 
 ' 28.11.26: wie InsKorrMod.QuelleKuerzlichTot: ein anderer Dateilese-Aufruf fand quelle vor weniger als 2 Minuten unerreichbar
 ' (nur mit eingetragener Ersatz-quelle und nur fuer quelle, nicht fuer andere Datenbanken); Aufruf in: DBVerb.doVerbind
+' 29.11.26: Fehlertext bedeutet: Datenbankserver nicht erreichbar (wie InsKorrMod.ServerFehlt)
+Private Function ServerNichtDa%(Fehler$)
+ ServerNichtDa = InStr(1, Fehler, "connect to", vbTextCompare) <> 0 Or InStr(1, Fehler, "server host", vbTextCompare) <> 0 Or InStr(1, Fehler, "timeout", vbTextCompare) <> 0 Or InStr(1, Fehler, "nicht erreichbar", vbTextCompare) <> 0
+End Function ' ServerNichtDa
+
 Private Function QuelleEbenTot%()
  Dim d$
  On Error Resume Next

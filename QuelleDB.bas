@@ -1000,7 +1000,9 @@ Public Function SetDBCn(CS As ADODB.Connection, CSStr$, Optional ohneFallzeig%)
   On Error Resume Next  ' 19.7.23
   ' 28.11.26: bei Ersatz-quelle (InsKorrMod.ErsatzVerbinden) bzw. eben erst unerreichbarer quelle ueber DBCnOpen, sonst wartet jeder
   '   Programmstart ~15 s auf die ausgefallene quelle bzw. springt von der Ersatz-quelle zurueck
-  If ErsatzAktiv Or QuelleKuerzlichTot() Then
+  ' 29.11.26: auch sonst ueber DBCnOpen, wenn eine Ersatz-quelle eingetragen ist, damit beim Programmstart mit ausgefallener quelle
+  '   gleich umgeschaltet wird (vorher scheiterte DBCn.Open hier stumm, und MDIForm_Load lief mit der toten Verbindung weiter)
+  If ErsatzAktiv Or QuelleKuerzlichTot() Or ErsatzEingerichtet() Then
    DBCnOpen DBCnS
   Else
    DBCn.Open DBCnS

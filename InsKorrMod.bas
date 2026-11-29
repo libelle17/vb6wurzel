@@ -1399,6 +1399,20 @@ Public Function ErsatzVerbinden%()
  syscmd 4, "auch die Ersatz-quelle (" & srv & ") ist nicht erreichbar: " & Err.Description
 End Function ' ErsatzVerbinden
 
+' 29.11.26: Verbindungszeichenfolge fuer eine eigene Verbindung (oder ein Datensteuerelement) zu quelle neben DBCn, damit auch
+' diese bei ausgefallener quelle auf die Ersatz-quelle geht: stellt zuerst DBCn her (DBCnOpen, schaltet ggf. auf die Ersatz-quelle
+' um) und gibt dann bei Ersatz-quelle deren Zeichenfolge (DBCnS) zurueck, sonst CS (Vorgabe DBCnS).
+' Aufruf in: Formular.doForm_Load, LabEintr.LadDaten
+Public Function QuelleCS$(Optional ByVal CS$)
+ On Error Resume Next
+ If LenB(CS) = 0 Then CS = DBCnS
+ If LenB(DBCnS) <> 0 Then
+  If DBCn.State <> 1 Or (Not ErsatzAktiv And QuelleKuerzlichTot()) Then DBCnOpen DBCnS
+ End If
+ If ErsatzAktiv Then QuelleCS = DBCnS Else QuelleCS = CS
+ VerbProt "QuelleCS", CSServer(QuelleCS) & " " & Left$(QuelleCS, InStr(QuelleCS & ";", ";") - 1) & " ErsatzAktiv=" & ErsatzAktiv
+End Function ' QuelleCS
+
 ' 28.11.26: True, wenn in Zugang.ini ([ersatzquelle] server=...) eine Ersatz-quelle eingetragen ist
 ' Aufruf in: InsKorrMod.DBCnOpen
 ' 28.11.26: Merkdatei im TEMP-Verzeichnis: quelle war eben nicht erreichbar; spaetere Dateilese-Aufrufe (je Laufzettel ein eigener Prozess)
