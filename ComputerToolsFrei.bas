@@ -13,6 +13,7 @@ Public Declare Function GetFileAttributes& Lib "kernel32.dll" Alias "GetFileAttr
 ' in DMP_in_MO_importieren_1_Click() und in DMP_in_MO_importieren_2_Click()
 ' führt Befehl über WScript.Shell aus und wartet auf das Ende; gibt den Rückgabewert zurück
 ' 27.9.26: Aufruf in: Lese.DMP_in_MO_importieren_1_Click, Lese.DMP_in_MO_importieren_2_Click, PatListe.tmbrloe, PatListe.tmbrumb, PatListe.tmbrverschieb
+#If ohnewsh = 0 Then ' 24.11.26: braucht Verweis auf Windows Script Host Object Model, den NVIni (ohnewsh = 1) nicht hat
 Public Function ausfsyn&(Befehl$, Focus As VbAppWinStyle)
  Dim RetVal&
  Dim wsh As IWshShell
@@ -30,6 +31,7 @@ fehler:
   Case vbIgnore: Resume Next
  End Select
 End Function ' ausfsyn
+#End If ' ohnewsh = 0
 
 ' aufgerufen in holap
 ' liest den Wert schl aus HKCU\<RegWurzel><Programm>
