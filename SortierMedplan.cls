@@ -24,16 +24,10 @@ Public Property Let Index(ByVal vData As Long)
     mvIndex = vData
  Exit Property
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in Index/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("SortierMedi.Index", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Property
 
@@ -44,16 +38,10 @@ Public Property Get Index() As Long
     Index = mvIndex
  Exit Property
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in Get_Index/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("SortierMedi.Index", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Property
 
@@ -68,16 +56,10 @@ Public Function istKleinerAls(ByRef E2) As Boolean
  End If
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in istKleinerAls/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("SortierMedi.istKleinerAls", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function
 
@@ -88,16 +70,10 @@ Public Function unGleich(ByRef E2) As Boolean
  If mvMedi <> E2.medi Then unGleich = True
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in unGleich/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("SortierMedi.unGleich", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function
 
@@ -108,16 +84,10 @@ Public Property Set medi(ByVal vData)
     mvMedi = vData
  Exit Property
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in Set_Medi/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("SortierMedi.medi", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Property
 
@@ -128,16 +98,10 @@ Public Property Get medi()
     medi = mvMedi
  Exit Property
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in Get_Medi/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("SortierMedi.medi", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Property
 
@@ -148,16 +112,10 @@ Public Property Let medi(ByVal vData)
    mvMedi = vData
  Exit Property
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in Let_Medi/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("SortierMedi.medi", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Property
 

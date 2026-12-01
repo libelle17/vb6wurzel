@@ -23,17 +23,11 @@ Public Function ausfsyn&(Befehl$, Focus As VbAppWinStyle)
  ausfsyn = wsh.Run(Befehl, Focus, WaitForTermination)
  Set wsh = Nothing
  Exit Function
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.Path
-#End If
 fehler:
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in ausfsyn()/" + AnwPfad)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Select Case FehlerWahl("ComputerToolsFrei.ausfsyn", , , Array("FNr", FNr))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' ausfsyn
 
@@ -52,10 +46,10 @@ Private Function RegInh$(schl$, Optional nuranfangs%)
  End If ' not nuranfangs OR not angefangen
  Exit Function
 fehler:
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in RegInh/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Select Case FehlerWahl("ComputerToolsFrei.RegInh", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' regladen
 
@@ -128,16 +122,10 @@ Public Function maxODBC()
   Next i
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.Path
-#End If
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in maxODBC/" + AnwPfad)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Select Case FehlerWahl("ComputerToolsFrei.maxODBC", , , Array("FNr", FNr))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' maxODBC()
 
@@ -159,16 +147,10 @@ Function CptName$() ' Computername in Großbuchstaben
  End If
  Exit Function
 fehler:
-Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.Path
-#End If
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in CptName/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("ComputerToolsFrei.CptName", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' CptName
 
@@ -189,16 +171,10 @@ Public Function UserName$()
     End If
   Exit Function
 fehler:
-Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.Path
-#End If
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in UserName/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("ComputerToolsFrei.UserName", , , Array("FNr", FNr, "Fehlerposition", FPos))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' Username
 
@@ -364,16 +340,10 @@ Function SplitNeuArr&(ByRef q$, Sep, erg$(), Optional obmitsep%) ' da Split() Sp
  End If
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.Path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in SplitNeuArr/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("ComputerToolsFrei.SplitNeuArr", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' SplitNeuArr, aus aufSplit
 
@@ -504,10 +474,10 @@ Function GetExeF$(q$)
  Next i
  Exit Function
 fehler:
-Select Case MsgBox("FNr: " + CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in GetExeF/" + App.Path)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("ComputerToolsFrei.GetExeF", , , Array("Fehlerposition", FPos))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' GetExeF
 
@@ -520,10 +490,10 @@ Public Function getIViewPfad$()
  If getIViewPfad = "" Then getIViewPfad = GetExeF(getReg(2, "Software\Classes\Applications\i_view32.exe\shell\open\command", ""))
 Exit Function
 fehler:
-Select Case MsgBox("FNr: " + CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in getIViewPfad/" + App.Path)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("ComputerToolsFrei.getIViewPfad", , , Array("Fehlerposition", FPos))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' getIViewPfad
 #End If
@@ -583,16 +553,10 @@ Public Function zeigan&(Datei$, Optional modus% = vbMaximizedFocus)
  End If
  Exit Function
 fehler:
-Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.Path
-#End If
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in zeigan/" + AnwPfad)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Select Case FehlerWahl("ComputerToolsFrei.zeigan", , , Array("FNr", FNr))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' zeigan
 
@@ -652,16 +616,10 @@ Public Function syscmd(art%, Optional Inhalt$)
  DoEvents
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.Path
-#End If
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in syscmd/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("ComputerToolsFrei.syscmd", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' syscmd(art%, Optional Inhalt$)
 

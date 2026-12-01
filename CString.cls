@@ -515,16 +515,10 @@ Function AppVar(arg As Variant) As CString
  Next i
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.Path
-#End If
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in AppVar/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("CString.AppVar", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' AppVar(arg
 
@@ -540,16 +534,10 @@ Function AppVrH(ByRef arg As Variant) As CString
  Next i
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.Path
-#End If
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in AppVar/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("CString.AppVrH", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' AppVar(arg
 
@@ -614,16 +602,10 @@ Function Append(arg As Variant) As CString
     m_Len = newLength
     Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.Path
-#End If
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in Append/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("CString.Append", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' Append
 
@@ -696,16 +678,10 @@ Function appH$(ByRef Quelle$)
  Next i
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.Path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in ZSUh/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("CString.appH", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' zsuh
 

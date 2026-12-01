@@ -31,16 +31,10 @@ Function CentimetersToPoints#(cm#)
  CentimetersToPoints = cm * 28.34646
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in CentimetersToPoints/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("WinWord.CentimetersToPoints", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' CentimetersToPoints
 
@@ -52,16 +46,10 @@ Function WappBuild&()
  WappBuild = CLng(Spl(0))
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in WappBuild/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("WinWord.WappBuild", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' WappBuild
 
@@ -84,16 +72,10 @@ Public Function Sound(Pfad$)
  Call sndPlaySound32(Pfad, 1)
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in Sound/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("WinWord.Sound", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function
 
@@ -106,16 +88,10 @@ Public Sub GetWord()
   Set Wapp = getAppl("OpusApp", "Word.Application")
  Exit Sub
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in GetWord/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("WinWord.GetWord", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Sub ' GetWord()
 
@@ -182,16 +158,10 @@ Exit Function
 On Error GoTo fehler
 Screen.MousePointer = 0 ' vbDefault
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in getAppl/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("WinWord.getAppl", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' getAppl
 

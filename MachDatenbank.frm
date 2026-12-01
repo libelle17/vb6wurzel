@@ -633,10 +633,11 @@ fehler:
  ErrLastDllError = Err.LastDllError
  ErrSource = Err.Source
  'Call XPH
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(ErrLastDllError) + vbCrLf + "Source: " + IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in GetFileToOpen/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("MachDatenbank.GetFileToOpen", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' GetFileToOpen
 
@@ -690,10 +691,11 @@ fehler:
  ErrLastDllError = Err.LastDllError
  ErrSource = Err.Source
  'Call XPH
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(ErrLastDllError) + vbCrLf + "Source: " + IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in doMachZielDatenbank/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("MachDatenbank.doMachZielDatenbank", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' doMachZielDatenbank
 
@@ -728,10 +730,11 @@ fehler:
  ErrLastDllError = Err.LastDllError
  ErrSource = Err.Source
  'Call XPH
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(ErrLastDllError) + vbCrLf + "Source: " + IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in doCreateView/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("MachDatenbank.doCopyView", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' doCreateView(qds$, qName$, cnz AS ADODB.Connection, zTabName$, obQMySQL%)
 
@@ -1075,10 +1078,11 @@ fehler:
  ErrLastDllError = Err.LastDllError
  ErrSource = Err.Source
  'Call XPH
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(ErrLastDllError) + vbCrLf + "Source: " + IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in doCopyAllMyMy/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("MachDatenbank.doCopyAllMyMy", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' doCopyAllMyMy
 
@@ -1171,21 +1175,15 @@ Function doEx_Direkt%(sql$, obtolerant%) ' SQL-Befehl ausführen, Fehler anzeigen
  DoEvents
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
 Select Case Err.Number
  Case -2147467259 'Kann Tabelle 'testDB1.faxe' nicht erzeugen (Fehler: 150)
   doEx_Direkt = 150
   Exit Function
 End Select
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) & vbCrLf & "LastDLLError: " & CStr(Err.LastDllError) & vbCrLf & "Source: " & CStr(nz(Err.Source, "")) & vbCrLf & "Description: " & Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in doex_direkt/" & AnwPfad)
- Case vbAbort: Call MsgBox(" Höre auf "): ProgEnde
- Case vbRetry: Call MsgBox(" Versuche nochmal "): Resume
- Case vbIgnore: Call MsgBox(" Setze fort "): Resume Next
+Select Case FehlerWahl("MachDatenbank.doEx_Direkt", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' doex_direkt
 
@@ -1332,10 +1330,11 @@ fehler:
  ErrLastDllError = Err.LastDllError
  ErrSource = Err.Source
  'Call XPH
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(ErrLastDllError) + vbCrLf + "Source: " + IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in doGenMachDB_Direkt/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("MachDatenbank.doGenMachDB_Direkt", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' doGenMachDB_Direkt
 
@@ -1690,10 +1689,11 @@ fehler:
  ErrLastDllError = Err.LastDllError
  ErrSource = Err.Source
  'Call XPH
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(ErrLastDllError) + vbCrLf + "Source: " + IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in doCopyTable/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("MachDatenbank.doCopyTable", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' doCopyTable
 
@@ -1880,10 +1880,11 @@ fehler:
  ErrLastDllError = Err.LastDllError
  ErrSource = Err.Source
  'Call XPH
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(ErrLastDllError) + vbCrLf + "Source: " + IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in doCopyIndices/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("MachDatenbank.doCopyIndices", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' doCopyIndices
 
@@ -2042,10 +2043,11 @@ fehler:
  ErrLastDllError = Err.LastDllError
  ErrSource = Err.Source
  'Call XPH
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(ErrLastDllError) + vbCrLf + "Source: " + IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in doCopyDaten/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("MachDatenbank.doCopyDaten", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' doCopyDaten
 
@@ -2077,10 +2079,10 @@ Private Sub CptListeGanz()
  obNurLauf = False
  Exit Sub
 fehler:
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in CptListeGanz/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Select Case FehlerWahl("MachDatenbank.CptListeGanz", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Sub ' CptListeGanz
 
@@ -2125,10 +2127,10 @@ Private Sub NurLauf_Click()
  Exit Sub
 fehler:
   ' vermutlich ist kein WMI installiert
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in NurLauf_Click/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("MachDatenbank.NurLauf_Click", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Sub ' NurLauf_Click
 
@@ -2172,10 +2174,10 @@ Private Sub ServerZListeGanz()
  obNurLauf = False
  Exit Sub
 fehler:
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in ServerZListeGanz/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Select Case FehlerWahl("MachDatenbank.ServerZListeGanz", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Sub ' ServerZListeGanz
 
@@ -2195,10 +2197,10 @@ Sub ShowAllDomains()
   Exit Sub
 fehler:
   ' vermutlich ist kein WMI installiert
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in ShowAllDomains/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Select Case FehlerWahl("MachDatenbank.ShowAllDomains", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Sub ' ShowAllDomains
 
@@ -2221,10 +2223,10 @@ Public Sub ShowAllComputers(ByVal strDomain As String)
 
 fehler:
   ' vermutlich ist kein WMI installiert
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in ShowAllComputers/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Select Case FehlerWahl("MachDatenbank.ShowAllComputers", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Sub ' ShowAllComputers
 
@@ -2434,10 +2436,11 @@ fehler:
  ErrLastDllError = Err.LastDllError
  ErrSource = Err.Source
  'Call XPH
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(ErrLastDllError) + vbCrLf + "Source: " + IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in doCopyRelations/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("MachDatenbank.doCopyRelations", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' doCopyRelations
 
@@ -2552,10 +2555,11 @@ fehler:
  ErrLastDllError = Err.LastDllError
  ErrSource = Err.Source
  'Call XPH
- Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(ErrLastDllError) + vbCrLf + "Source: " + IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in sAusf/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("MachDatenbank.sAusf", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' sAusf(sql$, obRückg%) As Adodb.Recordset
 
@@ -2680,10 +2684,10 @@ Function SchreibF2(DBn$)
   Print #299, "   Resume"
   Print #299, "  END IF"
   Print #299, "End SELECT"
-  Print #299, "SELECT CASE MsgBox(""FNr: "" & FNr & "", ErrNr: "" & CStr(Err.Number) & vbCrLf & ""LastDLLError: "" & CStr(Err.LastDllError) & vbCrLf & ""Source: "" & IIf(ISNULL(Err.source), """", CStr(Err.source)) & vbCrLf & ""Description: "" & Err.Description, vbAbortRetryIgnore, ""Aufgefangener Fehler in doEx/"" & AnwPfad)"
-  Print #299, " Case vbAbort: Call MsgBox("" Höre auf ""): Progende"
-  Print #299, " Case vbRetry: Call MsgBox("" Versuche nochmal ""): Resume"
-  Print #299, " Case vbIgnore: Call MsgBox("" Setze fort ""): Resume Next"
+  Print #299, "SELECT CASE FehlerWahl(""MachDB.doEx"", , , Array(""FNr"", FNr))"
+  Print #299, " Case vbAbort: Progende"
+  Print #299, " Case vbRetry: Resume"
+  Print #299, " Case vbIgnore: Resume Next"
   Print #299, "End SELECT"
   Print #299, "End FUNCTION ' doEx"
   Print #299, ""
@@ -2715,16 +2719,10 @@ Function SchreibF2(DBn$)
   Print #299, " END IF"
   Print #299, " Exit Function"
   Print #299, "fehler:"
-  Print #299, " Dim AnwPfad$"
-  Print #299, "#If VBA6 THEN"
-  Print #299, " AnwPfad = currentDB.Name"
-  Print #299, "#Else"
-  Print #299, " AnwPfad = App.Path"
-  Print #299, "#END IF"
-  Print #299, "SELECT CASE MsgBox(""FNr: "" & FNr & "", ErrNr: "" & CStr(Err.Number) + vbCrLf + ""LastDLLError: "" + CStr(Err.LastDllError) + vbCrLf + ""Source: "" + cstr(nz(err.source,"""")) + vbCrLf + ""Description: "" + Err.Description, vbAbortRetryIgnore, ""Aufgefangener Fehler in SplitN/"" + AnwPfad)"
-  Print #299, " Case vbAbort: Call MsgBox(""Höre auf""): Progende"
-  Print #299, " Case vbRetry: Call MsgBox(""Versuche nochmal""): Resume"
-  Print #299, " Case vbIgnore: Call MsgBox(""Setze fort""): Resume Next"
+  Print #299, "SELECT CASE FehlerWahl(""MachDB.aufSplit"", , , Array(""FNr"", FNr))"
+  Print #299, " Case vbAbort: Progende"
+  Print #299, " Case vbRetry: Resume"
+  Print #299, " Case vbIgnore: Resume Next"
   Print #299, "End SELECT"
   Print #299, "End FUNCTION ' aufSplit"
   Print #299, ""
@@ -2941,16 +2939,10 @@ Function dbKopier(cnz As ADODB.Connection, cnzCStr$, DBn$, Optional obmitDaten%,
   Print #299, " END IF"
   Print #299, " Exit Function"
   Print #299, "fehler:"
-  Print #299, " Dim AnwPfad$"
-  Print #299, "#If VBA6 THEN"
-  Print #299, " AnwPfad = currentDB.Name"
-  Print #299, "#Else"
-  Print #299, " AnwPfad = App.Path"
-  Print #299, "#END IF"
-  Print #299, "SELECT CASE MsgBox(""FNr: "" & FNr & "", ErrNr: "" & CStr(Err.Number) & vbCrLf & ""LastDLLError: "" & CStr(Err.LastDllError) & vbCrLf & ""Source: "" & IIf(ISNULL(Err.source), """", CStr(Err.source)) & vbCrLf & ""Description: "" & Err.Description, vbAbortRetryIgnore, ""Aufgefangener Fehler in doMach_" & REPLACE$(DefDB(DBCn), " ", "_") & "/"" & AnwPfad)"
-  Print #299, " Case vbAbort: Call MsgBox("" Höre auf ""): Progende"
-  Print #299, " Case vbRetry: Call MsgBox("" Versuche nochmal ""): Resume"
-  Print #299, " Case vbIgnore: Call MsgBox("" Setze fort ""): Resume Next"
+  Print #299, "SELECT CASE FehlerWahl(""MachDB.doMach_" & REPLACE$(DefDB(DBCn), " ", "_") & """, , , Array(""FNr"", FNr))"
+  Print #299, " Case vbAbort: Progende"
+  Print #299, " Case vbRetry: Resume"
+  Print #299, " Case vbIgnore: Resume Next"
   Print #299, "End SELECT"
   Print #299, "End FUNCTION 'doMach_" & REPLACE$(DefDB(DBCn), " ", "_") & ""
   Print #299, ""
@@ -3015,10 +3007,10 @@ If FNr = 1 Then
 Else
  MsgBox "Fehler bei dbKopier in '" & uVerz & "dbkopier.txt':"
 End If
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in dbKopier/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("MachDatenbank.dbKopier", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' dbKopier
 
@@ -3049,16 +3041,10 @@ Function datformZ(DaT, obMySQL%) ' for vb-Datumsformat oder vb-double (#)
  End If
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in datFormZ/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("MachDatenbank.datformZ", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' datFormZ
 
@@ -3111,16 +3097,10 @@ Function JetTyp$(Typ%, Optional size&, Optional obauto%)
 
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in JetTyp/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("MachDatenbank.JetTyp", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' JetTyp
 
@@ -3173,16 +3153,10 @@ Function MySqlTyp$(Typ%, Optional size&, Optional obauto%, Optional obQuNichtMyS
 
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + CStr(nz(Err.Source, "")) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in MySQLTyp/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("MachDatenbank.MySqlTyp", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' MySqlTyp
 

@@ -91,10 +91,11 @@ fehler:
 '  DBCn.Open DBCnS
 '  Resume
 ' End If
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), vbNullString, CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in CurDB/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("InsKorrMod.CurDB", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' CurDB$(DBCn)
 
@@ -167,10 +168,11 @@ Function DefDB$(DBCn)
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), vbNullString, CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in DefDB/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("InsKorrMod.DefDB", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' DefDB
 
@@ -190,10 +192,11 @@ Function GetSvr$(DBCn)
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), vbNullString, CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in GetSvr/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("InsKorrMod.GetSvr", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' GetServer
 
@@ -249,16 +252,10 @@ Function SplitNeu&(ByRef q$, Sep$, Erg$(), Optional nichtWenn$, Optional Bis$) '
  End If
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), vNS, CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in SplitNeu/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("InsKorrMod.SplitNeu", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' SplitNeu ' aufSplit
 
@@ -309,10 +306,11 @@ Public Function fUmwfSQL(q$, Optional obmy% = True) As CString ' flexibles Umwan
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), vbNullString, CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in fUmwfSQL/" + App.path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("InsKorrMod.fUmwfSQL", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' fumwfsql
 
@@ -648,16 +646,10 @@ fehler:
     If Err.Number = 17 Then
      MsgBox App.EXEName & ": Fehler " & Err.Number & " beim Einfügen auf Server '" & svr & "' in Datenbank " & cDB & " in Tabelle " & Tbl & ":" & vbCrLf & Err.Description
     End If
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) & "ErrDes: " & ErrDes & vbCrLf & "LastDLLError: " & CStr(Err.LastDllError) & vbCrLf & "Source: " & IIf(IsNull(Err.Source), vNS, CStr(Err.Source)) & vbCrLf & "Description: " & Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in InsKorr/" & AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("InsKorrMod.InsKorr", , , Array("FNr", FNr, "ErrDes", ErrDes))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Sub      ' InsKorr
 
@@ -854,16 +846,10 @@ On Error GoTo fehler
 ' END IF ' obPatListe
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + nz + "LastDLLError: " + CStr(Err.LastDllError) + nz + "Source: " + IIf(IsNull(Err.Source), vNS, CStr(Err.Source)) + nz + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in TabAusgeb/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("InsKorrMod.TabAusgeb", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function      ' TabAusgeb
 
@@ -1138,12 +1124,6 @@ Public Function myFrag(ByRef rs As ADODB.Recordset, ByRef sql$, _
  Loop While myru < maxru
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
 ErrDes = Err.Description
 ErrNr = Err.Number
 If ErrDes = "Der Vorgang ist für ein geschlossenes Objekt nicht zugelassen." Then
@@ -1212,10 +1192,11 @@ ElseIf InStr(1, ErrDes, "INCORRECT", vbTextCompare) = 0 And InStr(1, ErrDes, "UN
  If InStr(1, ErrDes, "lost connection", vbTextCompare) <> 0 Then Resume Next
 End If
 ErrDes = ErrDes & ": " & sql
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNr) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), vNS, CStr(Err.Source)) + vbCrLf + "Description: " + ErrDes, vbAbortRetryIgnore, "Aufgefangener Fehler in myFrag/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Err.Number = ErrNr: Err.Description = ErrDes ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+Select Case FehlerWahl("InsKorrMod.myFrag", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' myFrag(rs As ADODB.recorset, sql$)
 
@@ -1295,12 +1276,6 @@ End If ' DBCn.ConnectionString = "" Then
  QuelleTot = 0: QuelleFehlZp = 0
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
 Const laufgr% = 300
 ' 28.11.26: ist der Server gar nicht erreichbar (Rechner aus, Dienst aus, Name unbekannt) und eine Ersatz-quelle eingetragen,
 ' dann ohne die etwa 10 s Wiederholungen gleich zur Ersatz-quelle
@@ -1326,10 +1301,10 @@ If LenB(Command) <> 0 Then ' 27.11.26: Kommandozeilenaufruf (z.B. aplz, oeffnepl
  syscmd 4, "keine Verbindung zu quelle: " & Err.Description
  Exit Function
 End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), vNS, CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in DBCnOpen/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("InsKorrMod.DBCnOpen", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' DBCnOpen(CS$, uid$, pwd$, Opt&)
 
@@ -1507,16 +1482,10 @@ Public Function BegTrans(Optional Cn As ADODB.Connection = Nothing, Optional obk
  End If ' obtr = 0
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), vNS, CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in BegTrans/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("InsKorrMod.BegTrans", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' BegTrans(Optional CN As ADODB.Connection = DBCn)
 
@@ -1542,16 +1511,10 @@ Public Function ComTrans(Optional Cn As ADODB.Connection = Nothing, Optional obt
  End If ' obtr = 1
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), vNS, CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in ComTrans/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("InsKorrMod.ComTrans", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' ComTrans
 
@@ -1575,16 +1538,10 @@ Public Function wechsTrans(Optional Cn As ADODB.Connection = Nothing, Optional o
  If Cn.DefaultDatabase = DBCn.DefaultDatabase Then obTrans = 1
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.path
-#End If
-Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), vNS, CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in wechsTrans/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("InsKorrMod.wechsTrans", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' wechsTrans
 

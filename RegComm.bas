@@ -87,10 +87,11 @@ ErrNumber = Err.Number
 ErrDescr = Err.Description
 ErrSource = Err.Source
 ErrLastDllError = Err.LastDllError
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(ErrLastDllError) + vbCrLf + "Source: " + IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) + vbCrLf + "Description: " + ErrDescr, vbAbortRetryIgnore, "Aufgefangener Fehler in doSetzReg/" + App.Path)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+Select Case FehlerWahl("RegComm.doSetzReg", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' doSetzReg
 
@@ -119,10 +120,11 @@ If ErrNumber = -2147024894 Then
   obRegFehlt = -1
   Resume Next ' Reg-Eintrag nicht gefunden
 End If
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(ErrLastDllError) + vbCrLf + "Source: " + IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) + vbCrLf + "Description: " + ErrDescr, vbAbortRetryIgnore, "Aufgefangener Fehler in doHolReg/" + App.Path)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+Select Case FehlerWahl("RegComm.doHolReg", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' doHolReg
 
@@ -158,10 +160,11 @@ ErrNumber = Err.Number
 ErrDescr = Err.Description
 ErrSource = Err.Source
 ErrLastDllError = Err.LastDllError
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) & vbCrLf & "LastDLLError: " & CStr(ErrLastDllError) & vbCrLf & "Source: " & IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) & vbCrLf & "Description: " & ErrDescr & vbCrLf & "Fehlerposition: " & CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in fStSpei/" & App.Path)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+Select Case FehlerWahl("RegComm.fStSpei", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Sub ' fStSpei
 
@@ -188,10 +191,11 @@ ErrNumber = Err.Number
 ErrDescr = Err.Description
 ErrSource = Err.Source
 ErrLastDllError = Err.LastDllError
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) & vbCrLf & "LastDLLError: " & CStr(ErrLastDllError) & vbCrLf & "Source: " & IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) & vbCrLf & "Description: " & ErrDescr & vbCrLf & "Fehlerposition: " & CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in fDWSpei/" + App.Path)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+Select Case FehlerWahl("RegComm.fDWSpei", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Sub ' fDWSpei
 
@@ -219,10 +223,11 @@ ErrNumber = Err.Number
 ErrDescr = Err.Description
 ErrSource = Err.Source
 ErrLastDllError = Err.LastDllError
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) & vbCrLf & "LastDLLError: " & CStr(ErrLastDllError) & vbCrLf & "Source: " & IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) & vbCrLf & "Description: " & ErrDescr & vbCrLf & "Fehlerposition: " & CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in fBeiSpei/" + App.Path)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+Select Case FehlerWahl("RegComm.fBeiSpei", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Sub ' fBeiSpei
 
@@ -269,10 +274,11 @@ ErrNumber = Err.Number
 ErrDescr = Err.Description
 ErrSource = Err.Source
 ErrLastDllError = Err.LastDllError
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) & vbCrLf & "LastDLLError: " & CStr(ErrLastDllError) & vbCrLf & "Source: " & IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) & vbCrLf & "Description: " & ErrDescr & vbCrLf & "Fehlerposition: " & CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in fBiSpei/" + App.Path)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+Select Case FehlerWahl("RegComm.fBiSpei", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Sub ' fBiSpei
 
@@ -343,16 +349,10 @@ Public Function fRegAbfrageWert(ByVal hKey&, ByVal sValueName$, Optional lBuffer
   End If
  Exit Function
 fehler:
- Dim AnwPfad$
-#If VBA6 Then
- AnwPfad = CurrentDb.name
-#Else
- AnwPfad = App.Path
-#End If
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + Err.Description, vbAbortRetryIgnore, "Aufgefangener Fehler in fRegAbfrageWert/" + AnwPfad)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Select Case FehlerWahl("RegComm.fRegAbfrageWert", , , Array("FNr", FNr))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
   
 End Function ' fRegAbfrageWert(ByVal hKey&, ByVal sValueName$, Optional lBufferSizeData&)
@@ -381,10 +381,11 @@ ErrNumber = Err.Number
 ErrDescr = Err.Description
 ErrSource = Err.Source
 ErrLastDllError = Err.LastDllError
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) & vbCrLf & "LastDLLError: " & CStr(ErrLastDllError) & vbCrLf & "Source: " & IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) & vbCrLf & "Description: " & ErrDescr & vbCrLf & "Fehlerposition: " & CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in fWerteLoeschen/" + App.Path)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+Select Case FehlerWahl("RegComm.fWerteLoeschen", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Sub ' fWerteLoeschen
 
@@ -445,10 +446,11 @@ ErrNumber = Err.Number
 ErrDescr = Err.Description
 ErrSource = Err.Source
 ErrLastDllError = Err.LastDllError
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) & vbCrLf & "LastDLLError: " & CStr(ErrLastDllError) & vbCrLf & "Source: " & IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) & vbCrLf & "Description: " & ErrDescr & vbCrLf & "Fehlerposition: " & CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in GetReg/" + App.Path)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+Select Case FehlerWahl("RegComm.getReg", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' GetReg
 
@@ -478,10 +480,11 @@ ErrNumber = Err.Number
 ErrDescr = Err.Description
 ErrSource = Err.Source
 ErrLastDllError = Err.LastDllError
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) & vbCrLf & "LastDLLError: " & CStr(ErrLastDllError) & vbCrLf & "Source: " & IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) & vbCrLf & "Description: " & ErrDescr & vbCrLf & "Fehlerposition: " & CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in RegTrim/" + App.Path)
- Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
- Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
- Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+Select Case FehlerWahl("RegComm.RegTrim", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError, "Fehlerposition", FPos))
+ Case vbAbort: ProgEnde
+ Case vbRetry: Resume
+ Case vbIgnore: Resume Next
 End Select
 End Function ' RegTrim
 
@@ -519,10 +522,11 @@ ErrNumber = Err.Number
 ErrDescr = Err.Description
 ErrSource = Err.Source
 ErrLastDllError = Err.LastDllError
-Select Case MsgBox("FNr: " & FNr & ", ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(ErrLastDllError) + vbCrLf + "Source: " + IIf(IsNull(ErrSource), vNS, CStr(ErrSource)) + vbCrLf + "Description: " + ErrDescr, vbAbortRetryIgnore, "Aufgefangener Fehler in ReadRegisterGetVALUES/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+Err.Number = ErrNumber: Err.Source = "" & ErrSource: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+Select Case FehlerWahl("RegComm.ReadRegistryGetVALUES", , , Array("FNr", FNr, "LastDLLError", ErrLastDllError))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' ReadRegistryGetSubkey$(ByVal Group&, ByVal Section$, Idx&)
 

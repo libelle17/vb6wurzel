@@ -268,10 +268,11 @@ Private Sub GetWindowInfo(ByVal hwnd&)
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in GetWindowInfo/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.GetWindowInfo", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Sub ' GetWindowInfo
 
@@ -286,10 +287,11 @@ Private Sub Ini()
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in Ini/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.Ini", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Sub ' Ini
 
@@ -318,10 +320,11 @@ Public Sub EnumWindows()
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in EnumWindows/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.EnumWindows", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Sub ' EnumWindows
 
@@ -383,10 +386,11 @@ On Error GoTo fehler
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in WartAufProzeß/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.WartAufProzeß", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' WartAufProzeß
 
@@ -429,10 +433,11 @@ Function WarteAufAlt(Titel$, Tmax#)
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in WarteAufAlt/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.WarteAufAlt", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' WarteAufAlt
 
@@ -464,10 +469,11 @@ Function SchauObDa(Titel$, Optional obDebug%)
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in SchauObDa/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.SchauObDa", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' Schauobda
 
@@ -519,10 +525,11 @@ Function WarteAuf(Titel$, Tmax#)
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in WarteAuf/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.WarteAuf", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' WarteAuf
 
@@ -558,10 +565,11 @@ Function WarteAufNicht(Titel$, Tmax#)
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in WarteAufNicht/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.WarteAufNicht", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' WarteAufNicht
 
@@ -737,10 +745,11 @@ Function GFGW&()
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in GFGW/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.GFGW", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' GFGW
 
@@ -762,10 +771,11 @@ Public Sub SwitchTo(hwnd&)
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in SwitchTo/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.SwitchTo", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Sub ' SwitchTo
   
@@ -922,10 +932,11 @@ Public Function GetProcessCollection(Optional obkill%, Optional Exe$) As Collect
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in GetProcessCollection /" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.GetProcessCollection", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' GetProcessCollection(Optional obKill%, Optional exe$) AS Collection
    
@@ -945,10 +956,11 @@ Public Function ProcessName(ByVal CollectionString As String) As String
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in ProcessName/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.ProcessName", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' ProcessName(ByVal CollectionString AS String) AS String
   
@@ -969,10 +981,11 @@ Public Function ProcessHandle(ByVal CollectionString As String) As Long
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in ProcessHandle/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.ProcessHandle", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' ProcessHandle(ByVal CollectionString AS String) AS Long
   
@@ -1017,10 +1030,11 @@ Public Function KillProcessByPID(ByVal pid As Long) As Boolean
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in KillProcessByPID/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.KillProcessByPID", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' KillProcessByPID(ByVal pid AS Long) AS Boolean
   
@@ -1044,10 +1058,11 @@ Private Function TrimNullChar(ByVal s As String) As String
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in TrimNullChar/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.TrimNullChar", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' TrimNullChar(ByVal s AS String) AS String
   
@@ -1067,10 +1082,11 @@ Dim OSInfo As OSVERSIONINFO
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in IsWindowsNT/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.IsWindowsNT", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' IsWindowsNT() AS Boolean
   
@@ -1088,10 +1104,11 @@ Function ProcIDFromWnd(ByVal hwnd As Long) As Long
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in ProcIDFromWnd/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.ProcIDFromWnd", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' ProcIDFromWnd(ByVal hwnd AS Long) AS Long
  
@@ -1123,10 +1140,11 @@ Function GetWinHandle(hInstance As Long) As Long
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in GetWinHandle/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.GetWinHandle", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' GetWinHandle(hInstance AS Long) AS Long
 
@@ -1148,10 +1166,11 @@ Sub schließ_direkt(lWindowTitle$)
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in schließ_direkt/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.schließ_direkt", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Sub ' schließ_direkt
 
@@ -1194,9 +1213,10 @@ Exit Function
 fehler:
  ErrNumber = Err.Number
  ErrDescr = Err.Description
- Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) + vbCrLf + "LastDLLError: " + CStr(Err.LastDllError) + vbCrLf + "Source: " + IIf(IsNull(Err.Source), "", CStr(Err.Source)) + vbCrLf + "Description: " + ErrDescr + vbCrLf + "Fehlerposition: " + CStr(FPos), vbAbortRetryIgnore, "Aufgefangener Fehler in FensterHandle/" + App.Path)
-  Case vbAbort: Call MsgBox("Höre auf"): ProgEnde
-  Case vbRetry: Call MsgBox("Versuche nochmal"): Resume
-  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
+ Err.Number = ErrNumber: Err.Description = ErrDescr ' gesicherten Fehler fuer FehlerWahl wiederherstellen
+ Select Case FehlerWahl("GetProcColl.FensterHandle", , , Array("FNr", FNr, "Fehlerposition", FPos))
+  Case vbAbort: ProgEnde
+  Case vbRetry: Resume
+  Case vbIgnore: Resume Next
  End Select
 End Function ' FensterHandle(Titel AS String, Optional Nr As Integer, Optional keinGroßKlein AS Boolean) AS Long
