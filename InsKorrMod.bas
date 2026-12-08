@@ -915,7 +915,7 @@ End Function ' myEFrag
 '   Importiere.DiagString, Importiere.dolies, Importiere.doMedklassT, Importiere.doTabVorb, Importiere.EintragZusatz, Importiere.fuellilanr, Importiere.GesLies,
 '   Importiere.kassenSpeichern, Importiere.medartenhier, Importiere.MedArtenPruef, Importiere.rrParseSpeichern, Importiere.rsAnamOpen, Importiere.testload,
 '   ImportiereLabor.indIns, ImportiereLabor.LaborDirektImport, ImportiereLabor.LaborErgPatId, ImportiereLabor.ngfestleg, ImportiereLabor.SpMod,
-'   InsKorrMod.InsKorr, InsKorrMod.myEFrag, KassenEditieren.Anzeigen_Click, Kompilierbarkeit.doFAnfFuell, Kompilierbarkeit.FAnfFuell, LabEintr.abhaken_Click,
+'   InsKorrMod.InsKorr, InsKorrMod.myEFrag, KassenEditieren.Anzeigen_Click, Importiere.doFAnfFuell, Importiere.FAnfFuell, LabEintr.abhaken_Click,
 '   LabEintr.LadDaten, Laborregel.ErmittleDMP, Laborregel.ErmittleIndizierteLaborwerte, Laborregel.ErmittleVersicherung, Laborregel.HatICD,
 '   Laborregel.HatMedikament, Laborregel.LetzterEigenerWert, Laborregel.RRDurchschnitt, LaborregelDetail.Form_Load, Lade.DateiBearbeiten_Click, Lade.PatTeste,
 '   LANRauswahl.PrepPatid, Laufzettel.BezuegeTeile, Laufzettel.dodoplz, Laufzettel.doPatientenlaufzettel, Laufzettel.FruehereMedHTML, Laufzettel.LaborInsPLZ,

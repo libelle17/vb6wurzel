@@ -590,7 +590,7 @@ End Function ' ReadFile
 '   Haupt.doMacheTypen, Haupt.MacheTypen, Importiere.alleSpeichern, Importiere.doConAnal, Importiere.doTabVorb, Importiere.EintragStart, Importiere.Eintragszl,
 '   Importiere.EintragZusatz, Importiere.fctEintrHist, Importiere.GesLies, Importiere.kompakt, Importiere.laborparameterSpeichern, Importiere.laborparvorladen,
 '   Importiere.medartenhier, Importiere.MedArtenPruef, Importiere.medklass2, Importiere.rrParsen, Importiere.rrParseSpeichern, Importiere.rufThFestleg,
-'   ImportiereLabor.LaborDirektImport, InsKorrMod.DBCnOpen, InsKorrMod.InsKorr, InsKorrMod.TabAusgeb, Kompilierbarkeit.doFAnfFuell, Laufzettel.dodoplz,
+'   ImportiereLabor.LaborDirektImport, InsKorrMod.DBCnOpen, InsKorrMod.InsKorr, InsKorrMod.TabAusgeb, Importiere.doFAnfFuell, Laufzettel.dodoplz,
 '   Laufzettel.doPatientenlaufzettel, Laufzettel.LaborInsPLZ, Lese.AlleDopPatLöschen_Click, Lese.DMP_in_MO_importieren_2_Click, Lese.DMPkorrigier,
 '   Lese.do_Medpläne_alt_für_MO_exportieren_Click, Lese.Doppelte_Labore_anzeigen_Click, Lese.Doppelte_Labore_herrichten_Click,
 '   Lese.Falsche_Benutzer_korrigieren_Click, Lese.Formulare_bereinigen_Click, Lese.Kontrolllisten_für_DMP_HA_Click, Lese.mdiForm_Resize,
