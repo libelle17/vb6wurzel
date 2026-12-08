@@ -252,6 +252,7 @@ fehler:
  End Select
 End Function ' WartAufProzeß
 
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Function WarteAuf(Titel$, TMax#)
  Dim hWnd&, i&, zl&, Zieli&, T1#, T2#
  On Error Resume Next
@@ -297,7 +298,9 @@ fehler:
   Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
  End Select
 End Function ' WarteAuf
+#End If ' ueberfluessig
 ' GetForegroundWindow
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Function GFGW2&()
  Dim hWnd&, i&, zl&
  Call EnumWindows
@@ -327,7 +330,9 @@ fehler:
   Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
  End Select
 End Function ' GFGW2
+#End If ' ueberfluessig
 
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Public Sub SwitchTo2(hWnd&)
  Dim ret&, wStyle& ' Window Style bits
  On Error GoTo fehler
@@ -352,6 +357,8 @@ fehler:
   Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
  End Select
 End Sub ' SwitchTo2
+#End If ' ueberfluessig
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Private Function IsWindowsNT() As Boolean
 ' Gibt True für Windows NT (und 2000, XP, 2003, Vista) zurück
 Dim OSInfo As OSVERSIONINFO
@@ -364,8 +371,10 @@ Dim OSInfo As OSVERSIONINFO
   End With
   
 End Function
+#End If ' ueberfluessig
 
 
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Public Function StopFOS(exe$) As Collection
 ' Ermittelt die abfragbaren laufenden Prozesse des lokalen
 ' Rechners. Jeder gefundene Prozess wird mit seiner ID
@@ -504,6 +513,7 @@ fehler:
   Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
  End Select
 End Function
+#End If ' ueberfluessig
 Public Function KillProcessByPID(ByVal pid As Long) As Boolean
 ' Versucht auf Basis einer Prozess-ID, den zugehörigen
 ' Prozess zu terminieren. Im Erfolgsfall wird True zurückgegeben.
@@ -520,6 +530,7 @@ Dim hProcess As Long
   End If
   
 End Function
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Function ProcIDFromWnd(ByVal hWnd As Long) As Long
    Dim idProc As Long
 
@@ -529,7 +540,9 @@ Function ProcIDFromWnd(ByVal hWnd As Long) As Long
    ' Return PID
    ProcIDFromWnd = idProc
 End Function
+#End If ' ueberfluessig
 
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Function GetWinHandle(hInstance As Long) As Long
    Dim tempHwnd As Long
 
@@ -553,6 +566,8 @@ Function GetWinHandle(hInstance As Long) As Long
       tempHwnd = GetWindow(tempHwnd, GW_HWNDNEXT)
    Loop
 End Function
+#End If ' ueberfluessig
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Private Function TrimNull$(startstr$)
    On Error GoTo fehler
    TrimNull = Left(startstr, lstrlenW(StrPtr(startstr)))
@@ -568,7 +583,9 @@ Select Case MsgBox("FNr: " & FNr & "ErrNr: " & CStr(ErrNumber) & vbCrLf & "LastD
  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
 End Select
 End Function
+#End If ' ueberfluessig
 
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Sub schließ_direkt(lWindowTitle$)
 Dim lHwnd As Long
 'Dim lWindowTitle As String
@@ -581,6 +598,7 @@ Dim lHwnd As Long
         PostMessage lHwnd, WM_CLOSE, 0&, 0&
     End If
 End Sub
+#End If ' ueberfluessig
 
 Function FensterHandle(Titel As String, Optional Nr As Integer, Optional keinGroßKlein As Boolean) As Long
 Dim hWnd&, hW2&, gefunden%

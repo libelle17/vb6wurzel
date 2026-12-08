@@ -169,12 +169,15 @@ End Function ' Disconnect(ByRef Sock&)
 
 ' Daten senden
 ' Aufruf in: (kein Aufruf in DateiLese.vbp gefunden)
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Public Function SendData&(ByVal Sock&, ByVal Data$)
   SendData = send(Sock, ByVal Data, Len(Data), 0&)
 End Function ' SendData&(ByVal Sock&, ByVal Data$)
+#End If ' ueberfluessig
 
 ' Sind Daten angekommen ?
 ' Aufruf in: (kein Aufruf in DateiLese.vbp gefunden)
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Public Function DataComeIn&(ByVal Sock&)
   Dim Tmpstr As String * 1
   DataComeIn = recv(Sock, ByVal Tmpstr, Len(Tmpstr), MSG_PEEK)
@@ -182,6 +185,7 @@ Public Function DataComeIn&(ByVal Sock&)
     DataComeIn = WSAGetLastError()
   End If
 End Function ' DataComeIn&(ByVal Sock&)
+#End If ' ueberfluessig
 
 ' Daten ermitteln
 ' Aufruf in: InternetZeit.holZeit

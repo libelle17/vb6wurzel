@@ -47,6 +47,7 @@ End Sub ' init
 
 ' führt Befehl aus und merkt sich Fehlernummer, Fehlertext und Zahl der betroffenen Sätze (prAf)
 ' Aufruf in: (kein Aufruf in DateiLese.vbp gefunden)
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Public Function führaus(Befehl$, Optional prAf&, Optional options& = -1) As ADODB.Recordset
  On Error GoTo fehler
  Set führaus = Cn.Execute(Befehl, prAf, options)
@@ -61,6 +62,7 @@ Select Case FehlerWahl("MCn.führaus", , , Array("FNr", FNr))
  Case vbIgnore: Resume Next
 End Select
 End Function ' führaus
+#End If ' ueberfluessig
 
 #If zutesten Then
 ' beginnt eine Transaktion (nur mit zutesten)

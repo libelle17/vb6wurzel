@@ -396,6 +396,7 @@ End Function ' WartAufProzeﬂ
 
 ' ‰ltere Fassung von WarteAuf: wartet bis zu Tmax Sekunden auf ein Fenster mit dem Titel Titel im Vordergrund
 ' Aufruf in: (kein Aufruf in DateiLese.vbp gefunden)
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Function WarteAufAlt(Titel$, Tmax#)
  Dim hwnd&, i&, zl&, Zieli&, T1#, T2#
  On Error Resume Next
@@ -440,6 +441,7 @@ fehler:
   Case vbIgnore: Resume Next
  End Select
 End Function ' WarteAufAlt
+#End If ' ueberfluessig
 
 ' wahr, wenn ein Fenster existiert, dessen Titel Titel enth‰lt (obDebug: Titelliste nach c:\schauobdadebug.txt)
 ' Aufruf in: (kein Aufruf in DateiLese.vbp gefunden)
@@ -942,6 +944,7 @@ End Function ' GetProcessCollection(Optional obKill%, Optional exe$) AS Collecti
    
 ' Prozessname aus einem Listeneintrag "Prozessname|Prozess-ID"
 ' Aufruf in: (kein Aufruf in DateiLese.vbp gefunden)
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Public Function ProcessName(ByVal CollectionString As String) As String
 ' Extrahiert aus einem String der Collection den Prozessnamen.
   Dim Pos1&
@@ -963,10 +966,12 @@ fehler:
   Case vbIgnore: Resume Next
  End Select
 End Function ' ProcessName(ByVal CollectionString AS String) AS String
+#End If ' ueberfluessig
   
   
 ' Prozess-ID aus einem Listeneintrag "Prozessname|Prozess-ID"
 ' Aufruf in: (kein Aufruf in DateiLese.vbp gefunden)
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Public Function ProcessHandle(ByVal CollectionString As String) As Long
 ' Extrahiert aus einem String der Collection die Prozess-ID.
   Dim Pos1 As Long
@@ -988,6 +993,7 @@ fehler:
   Case vbIgnore: Resume Next
  End Select
 End Function ' ProcessHandle(ByVal CollectionString AS String) AS Long
+#End If ' ueberfluessig
   
   
 ' beendet den Prozess mit der ID pid; wahr bei Erfolg

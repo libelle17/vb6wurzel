@@ -139,6 +139,7 @@ Select Case MsgBox("FNr: " + CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr
 End Select
 End Sub ' fStSpei
 
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Public Sub fdwspei(hKey&, sPath$, sValue$, iData)
   Dim vRet As Variant, vDisp& ' 1 = neu, 2 = schon da
   On Error GoTo fehler
@@ -161,7 +162,9 @@ Select Case MsgBox("FNr: " + CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr
  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
 End Select
 End Sub ' fDWSpei
+#End If ' ueberfluessig
 
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Public Sub fBiSpei(hKey&, sPath$, sValue, iData, iLen&)
   Dim erg
   Dim vRet As Variant, vDisp& ' 1 = neu, 2 = schon da
@@ -185,8 +188,10 @@ Select Case MsgBox("FNr: " + CStr(Err.Number) + vbCrLf + "LastDLLError: " + CStr
  Case vbIgnore: Call MsgBox("Setze fort"): Resume Next
 End Select
 End Sub ' fBiSpei
+#End If ' ueberfluessig
 
 'Sub REG_EnumUSBDevices(Schlüssel$)
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Sub regEnumSub(Schlüssel$)
 Dim Key As String, lCount As Byte, lResult As Long, hKey As Long
 
@@ -205,6 +210,7 @@ End If
 lCount = lCount + 1
 Loop Until Not (lResult = ERROR_SUCCESS)
 End Sub
+#End If ' ueberfluessig
 Sub test()
  Dim v1$(), v2$(), i
  Call regEnumVal("SOFTWARE\ODBC\ODBCINST.INI\ODBC Drivers", v1, v2)

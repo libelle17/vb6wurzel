@@ -318,6 +318,7 @@ End Function ' aCStr()
 
 ' Datenbankname zum Datentyp (quelle, kvaerzte, faxeinp, fotosinp, office)
 ' Aufruf in: (kein Aufruf in DateiLese.vbp gefunden)
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Public Function DBNamS$(DtT As DatenTyp)
  On Error GoTo fehler
  Select Case DtT
@@ -340,6 +341,7 @@ Select Case FehlerWahl("QuelleDB.DBNamS", , , Array("FNr", FNr))
  Case vbIgnore: Resume Next
 End Select
 End Function ' DBName
+#End If ' ueberfluessig
 
 ' in Vergleiche
 ' stellt die Verbindung zum Datentyp DtT her (quelle, Hausärzte, Fax, Fotos, Office), bestimmt dazu Datenbank bzw.

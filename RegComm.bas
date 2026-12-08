@@ -202,6 +202,7 @@ End Sub ' fDWSpei
 
 ' schreibt den Binärwert sValue (iLen Bytes aus iData) in den Schlüssel sPath (legt ihn bei Bedarf an)
 ' Aufruf in: (kein Aufruf in DateiLese.vbp gefunden)
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Public Sub fBeiSpei(hKey&, sPath$, sValue, iData, iLen&)
   Dim erg
   Dim vRet As Variant, vDisp& ' 1 = neu, 2 = schon da
@@ -230,6 +231,7 @@ Select Case FehlerWahl("RegComm.fBeiSpei", , , Array("FNr", FNr, "LastDLLError",
  Case vbIgnore: Resume Next
 End Select
 End Sub ' fBeiSpei
+#End If ' ueberfluessig
 
 ' schreibt iData je nach Datentyp (Text, Boolean, Byte, Bytefeld) als Binärwert sValue in den Schlüssel sPath
 ' Aufruf in: AbrechFehler.EinstSpeichern
@@ -368,6 +370,7 @@ End Function ' fRegAbfrageWert(ByVal hKey&, ByVal sValueName$, Optional lBufferS
 
 ' löscht den Wert sValue im Schlüssel sPath
 ' Aufruf in: (kein Aufruf in DateiLese.vbp gefunden)
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Public Sub fWerteLoeschen(hKey&, sPath$, sValue$)
 
   Dim vRet, vDisp&  ' 1 = neu, 2 = schon da
@@ -388,6 +391,7 @@ Select Case FehlerWahl("RegComm.fWerteLoeschen", , , Array("FNr", FNr, "LastDLLE
  Case vbIgnore: Resume Next
 End Select
 End Sub ' fWerteLoeschen
+#End If ' ueberfluessig
 
 ' liest den Wert Wert aus dem Schlüssel Schlüssel unter dem Hauptschlüssel Zuord (0-6 bzw. HKEY_...-Konstante)
 ' Aufruf in: ComputerToolsFrei.getIViewPfad, Formular.makeDatPfad, Haupt.HolReg, Laufzettel.plzAnzeig, RegComm.ReadRegistryGetVALUES

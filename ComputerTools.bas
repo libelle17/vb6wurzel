@@ -397,6 +397,7 @@ End Function
 
 ' setzt die Umgebungsvariable name des eigenen Prozesses auf Wert
 ' Aufruf in: (kein Aufruf in DateiLese.vbp gefunden)
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Function SetEnvir(name, Wert)
  On Error GoTo fehler
  Call SetEnvironmentVariable(name, Wert)
@@ -408,6 +409,7 @@ Select Case FehlerWahl("ComputerTools.SetEnvir", , , Array("FNr", FNr, "Fehlerpo
  Case vbIgnore: Resume Next
 End Select
 End Function ' SetEnvir
+#End If ' ueberfluessig
 
 #If maxWin7 Then
 ' ermittelt die Windows-Version (alte Fassung bis Windows 7, nur mit maxWin7)
@@ -773,6 +775,7 @@ End Function ' VerzPrüf(ByVal Verz$)
 
 ' ältere Fassung von VerzPrüf: legt fehlende Ordner von Verz per FileSystemObject an
 ' Aufruf in: (kein Aufruf in DateiLese.vbp gefunden)
+#If ueberfluessig Then ' 8.12.26: wird weder von einem Menue noch von einer anderen Prozedur aufgerufen
 Function VerzPrüfAlt(Verz$)
  Dim Spli$(), i%, Zus$
  Dim FSO As New FileSystemObject
@@ -800,6 +803,7 @@ fehler:
   Case vbIgnore: Resume Next
  End Select
 End Function ' VerzPrüfAlt
+#End If ' ueberfluessig
 
 ' in meld, Konstanten, doHAAAkt
 ' setzt einmalig Programm-, Anwendungsdaten- und Benutzerverzeichnis (ProgVerz, ProgVerzO, AppVerz, uVerz)
