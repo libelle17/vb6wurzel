@@ -895,6 +895,17 @@ Public Function myEFrag(ByRef sql$, Optional ByRef rAf&, Optional Cn As ADODB.Co
  Set myEFrag = myFrag(rs, sql, IIf(keinExec, adOpenDynamic, adOpenUnspecified), Cn, adLockReadOnly, gcl, rAf, keinfehler, ErrNr, ErrDes, sfkco)
 End Function ' myEFrag
 
+' kuerzt einen SQL-Text fuer die Protokolle perf.txt und fehler.txt auf hoechstens 2000 Zeichen
+' Aufruf in: InsKorrMod.myFrag
+' 14.12.26: neu
+Private Function SqlKurz$(ByVal sql$)
+ If Len(sql) > 2000 Then
+  SqlKurz = Left$(sql, 2000) & " ... (" & Len(sql) & " Zeichen)"
+ Else
+  SqlKurz = sql
+ End If ' Len(sql) > 2000
+End Function ' SqlKurz
+
 ' .Execute nimmt adOpenForwardOnly, was viel schneller ist, aber nach einer Abfrage isnull(rs!Feld) rs!Feld zu null setzt
 ' rückwärts aufrufen: adopendynamic
 ' .update geht nur mit adOpenDynamic und (z.B.?) adLockOptimistic
@@ -1058,9 +1069,10 @@ Public Function myFrag(ByRef rs As ADODB.Recordset, ByRef sql$, _
   ' 28.10.26: Fremdschluesselpruefung danach wieder einschalten, sonst bleibt sie auf der (meist gemeinsamen) Verbindung aus und
   '   ON DELETE CASCADE greift bei spaeteren Anweisungen nicht mehr (so beim Bankdaten-Einlesen); Fehler oben schon gesichert
   If sfkco Then Cn.Execute "SET foreign_key_checks=1": Err.Clear
+  ' 14.12.26: SQL-Text in perf.txt/fehler.txt auf 2000 Zeichen gekuerzt (Sammel-INSERTs bis 1,7 MB je Zeile, 366 MB an einem Tag)
   If lngTime > 1000 Then
    Open pVerz & "fehler\perf.txt" For Append As #321
-   Print #321, Now(), lngTime, " ms", sql
+   Print #321, Now(), lngTime, " ms", SqlKurz(sql)
    Close #321
   End If
   ' 28.11.26: Testschalter DATEILESE_SQLPROTOKOLL=<Datei>: jede Abfrage mit Datenbank und Dauer protokollieren (z.B. um zu
@@ -1091,7 +1103,7 @@ Public Function myFrag(ByRef rs As ADODB.Recordset, ByRef sql$, _
      Open pVerz & "fehler\fehler.txt" For Append As #320
      fangefangen = True
     End If
-    Print #320, Now(), ErrDes, ErrNr, ": ", vbCrLf, " ", sql
+    Print #320, Now(), ErrDes, ErrNr, ": ", vbCrLf, " ", SqlKurz(sql)
     If keinfehler <> 0 Then Exit Function
     Debug.Print "MyFrag: Fehler " & Err.Number & ": " & Err.Description & vbCrLf; " bei: " & sql
     DoEvents
